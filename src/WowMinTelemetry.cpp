@@ -2554,13 +2554,14 @@ private:
         {
             LastMovement const& lastMove = lastMovement->Get();
             bot.movePriority = uint8(lastMove.priority);
-            if (lastMove.msTime && lastMove.lastMoveToMapId == map->GetId() &&
-                (lastMove.lastMoveToX != 0.0f || lastMove.lastMoveToY != 0.0f))
+            WorldPosition const& moveTo = lastMove.lastMoveShort;
+            if (lastMove.msTime && moveTo.GetMapId() == map->GetId() &&
+                (moveTo.GetPositionX() != 0.0f || moveTo.GetPositionY() != 0.0f))
             {
                 bot.flags |= 1;
-                bot.moveX = lastMove.lastMoveToX;
-                bot.moveY = lastMove.lastMoveToY;
-                bot.moveZ = lastMove.lastMoveToZ;
+                bot.moveX = moveTo.GetPositionX();
+                bot.moveY = moveTo.GetPositionY();
+                bot.moveZ = moveTo.GetPositionZ();
                 bot.moveAgeMs = getMSTimeDiff(lastMove.msTime, getMSTime());
                 moveSetAt = lastMove.msTime;
             }
