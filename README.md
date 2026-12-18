@@ -71,12 +71,11 @@ its internal API, not a stable interface, so a change to any of these breaks the
 - `PlayerbotAI::IsTank` and `PlayerbotAI::IsHeal` for stream-only role fallback
 - `Engine::AddActionExecutionListener`, `Engine::removeActionExecutionListener`, and the
   `ActionExecutionListener` interface (`Engine.h`)
-- the `"last movement"` value (`LastMovement`: `priority`, `msTime`, `lastMoveToMapId`,
-  `lastMoveToX`, `lastMoveToY`, `lastMoveToZ`) and the `"bg role"` value (`AiObjectContext.h`,
-  `LastMovementValue.h`)
+- the `"last movement"` value (`LastMovement`: `priority`, `msTime`, `lastMoveShort`) and the `"bg role"`
+  value (`AiObjectContext.h`, `LastMovementValue.h`)
 - `BGTactics::GetBotStrategyForTeam` (`BattleGroundTactics.h`)
 
-Checked against `mod-playerbots` as of October 2026.
+Checked against `mod-playerbots` as of December 2026.
 
 ## Live stream (optional)
 
